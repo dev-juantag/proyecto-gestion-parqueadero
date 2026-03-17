@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚗 SGP - Sistema de Gestión de Parqueadero
 
-## Getting Started
+### Proyecto: Gestión integral de parqueaderos
 
-First, run the development server:
+![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![Next.js](https://img.shields.io/badge/Next.js-14-black.svg)
+![Supabase](https://img.shields.io/badge/Supabase-Database-3ECF8E.svg)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v3-38B2AC.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**SGP** es una aplicación web moderna para la **administración y control de un parqueadero**, permitiendo el registro de entradas y salidas, gestión de tarifas, control de disponibilidad y reportes gráficos exportables.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Características Principales
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 🕤 Flujo de Parqueo (Entrada/Salida)
 
-## Learn More
+- Registro rápido de **ingreso** y **salida** de vehículos.
+- Seguimiento del estado del vehículo en el parqueadero.
+- Control de **cupos disponibles** en tiempo real.
 
-To learn more about Next.js, take a look at the following resources:
+### 🔐 Seguridad y Control (RBAC)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Roles**: `admin` y `operador`.
+- Accesos y acciones restringidas según rol.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 💰 Gestión de Tarifas
 
-## Deploy on Vercel
+- Tarifas **estándar** configuradas por defecto.
+- El **admin** puede **modificar tarifas** desde el panel de administración.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 📊 Reportes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Reportes **gráficos** (dashboard) para visualizar actividad e indicadores.
+- Exportación de reportes a **CSV**.
+
+---
+
+## 📰 Stack Tecnológico
+
+- **Frontend**: [Next.js](https://nextjs.org/) (App Router), React
+- **UI**: TailwindCSS
+- **Base de Datos**: Supabase (PostgreSQL)
+- **Autenticación**: Supabase Auth + RBAC por roles (`admin`, `operador`)
+- **Reportes**: Gráficos en dashboard + exportación CSV
+
+---
+
+## ⚙️ Configuración e Instalación
+
+### Requisitos Previos
+
+- Node.js v18+
+- Cuenta/proyecto en Supabase
+
+### Instalación
+
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/dev-juantag/proyecto-gestion-parqueadero.git
+   cd proyecto-gestion-parqueadero
+   ```
+
+2. Instala dependencias:
+   ```bash
+   npm install
+   ```
+
+3. Configura las variables de entorno (`.env.local`):
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL="<tu_supabase_url>"
+   NEXT_PUBLIC_SUPABASE_ANON_KEY="<tu_supabase_anon_key>"
+   # Opcional (si usas Service Role en backend)
+   SUPABASE_SERVICE_ROLE_KEY="<tu_service_role_key>"
+   ```
+
+4. Ejecuta el entorno de desarrollo:
+   ```bash
+   npm run dev
+   ```
+
+5. Abre en el navegador:
+   - http://localhost:3000
+
+---
+
+## 🧪 Scripts disponibles
+
+- `npm run dev` → Desarrollo
+- `npm run build` → Build de producción
+- `npm run start` → Ejecutar en producción
+- `npm run lint` → Linter
+
+---
+
+## 📜 Licencia
+
+Este proyecto está bajo licencia **MIT**.
+
+---
+
+**Desarrollado por Juan Taguado**  
+_Optimizando la gestión y operación de parqueaderos._
