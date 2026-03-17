@@ -1,0 +1,121 @@
+// ============================================================
+// SISTEMA DE GESTIÓN DE PARQUEADERO - PRISMA SCHEMA
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  OPERADOR
+}
+
+enum VehicleType {
+  CARRO
+  MOTO
+}
+
+enum SessionStatus {
+  ACTIVO
+  FINALIZADO
+}
+
+enum ParkingType {
+  HOURLY
+  DAILY
+  MONTHLY
+}
+
+model User {
+  id        String   @id @default(uuid())
+  documento String   @unique 
+  nombre    String
+  apellidos String?
+  email     String   @unique
+  password  String
+  role      Role     @default(OPERADOR)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parkingSessions ParkingSession[]
+  auditLogs       AuditLog[]
+}
+
+model Vehicle {
+  id        String      @id @default(uuid())
+  placa     String      @unique
+  tipo      VehicleType @default(CARRO)
+  
+  sessions  ParkingSession[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ParkingSession {
+  id           String        @id @default(uuid())
+  
+  vehicleId    String
+  vehicle      Vehicle       @relation(fields: [vehicleId], references: [id])
+  
+  userId       String
+  user         User          @relation(fields: [userId], references: [id])
+  
+  horaEntrada  DateTime      @default(now())
+  horaSalida   DateTime?
+  
+  tarifaId     String?       
+  tarifa       Tariff?       @relation(fields: [tarifaId], references: [id])
+  
+  costoTotal   Float?
+  estado       SessionStatus @default(ACTIVO)
+  
+  parkingType     ParkingType   @default(HOURLY)
+  casilleroCasco  Boolean       @default(false)
+  casilleroNumero String?
+
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([estado])
+  @@index([horaEntrada])
+  @@index([horaSalida])
+}
+
+model Tariff {
+  id          String      @id @default(uuid())
+  tipo        VehicleType @unique
+  valorHora   Float
+  valorDia    Float?
+  valorMes    Float?
+  
+  sessions    ParkingSession[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Config {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String   
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  accion    String
+  detalles  String?
+  createdAt DateTime @default(now())
+}

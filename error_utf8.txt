@@ -1,0 +1,70 @@
+﻿node : Full connection error:
+En línea: 1 Carácter: 1
++ node test_db.js > error.txt 
+2>&1; node -e 
+"console.log(require('fs'). 
+...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~
+    + CategoryInfo          : 
+    NotSpecified: (Full conn  
+  ection error::String) [],   
+  RemoteException
+    + FullyQualifiedErrorId : 
+    NativeCommandError
+ 
+PrismaClientInitializationErro
+r: 
+Invalid 
+`prisma.config.findMany()` 
+invocation in
+C:\Users\juant\OneDrive\Docume
+ntos\JuanF\Proyectos\Gestion_p
+ar_queadero\test_db.js:6:40
+
+  3 
+  4 async function main() {
+  5   try {
+ÔåÆ 6     const config = 
+await prisma.config.findMany(
+Authentication failed against 
+database server at 
+`localhost`, the provided 
+database credentials for 
+`(not available)` are not 
+valid.
+
+Please make sure to provide 
+valid database credentials 
+for the database server at 
+`localhost`.
+    at Un.handleRequestError (
+C:\Users\juant\OneDrive\Docume
+ntos\JuanF\Proyectos\Gestion_p
+ar_queadero\node_modules\@pris
+ma\client\runtime\library.js:1
+21:7748)
+    at 
+Un.handleAndLogRequestError (C
+:\Users\juant\OneDrive\Documen
+tos\JuanF\Proyectos\Gestion_pa
+r_queadero\node_modules\@prism
+a\client\runtime\library.js:12
+1:6771)
+    at Un.request (C:\Users\ju
+ant\OneDrive\Documentos\JuanF\
+Proyectos\Gestion_par_queadero
+\node_modules\@prisma\client\r
+untime\library.js:121:6478)
+    at async l (C:\Users\juant
+\OneDrive\Documentos\JuanF\Pro
+yectos\Gestion_par_queadero\no
+de_modules\@prisma\client\runt
+ime\library.js:130:9644)
+    at async main (C:\Users\ju
+ant\OneDrive\Documentos\JuanF\
+Proyectos\Gestion_par_queadero
+\test_db.js:6:20) {
+  clientVersion: '6.4.1',
+  errorCode: undefined
+}
